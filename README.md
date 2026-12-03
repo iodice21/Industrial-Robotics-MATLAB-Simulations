@@ -31,6 +31,27 @@ Development of a robotic cell using an IRB 1600 manipulator to reconfigure six 4
 * **Pick and Place Operation:** Workspace and reference frame setup, modular trajectory generation, and integration of a sensorized gripper.
 * **Speed and Separation Monitoring (SSM):** Implementation of Red and Yellow safety zones, a virtual operator moving along a spline path (`MoveAlongCurve`), dynamic speed reduction to 0.2 m/s in the Yellow Zone, and emergency stop in the Red Zone.
 
+<a name="versione-italiana"></a>
+
+# Robotica Industriale e Collaborativa: Manipolatore UR5, Robot Mobile e ABB RobotStudio
+
+Repository relativa ai progetti del corso di **Industrial and Collaborative Robotics** (Laurea Magistrale in Digital Automation Engineering).
+
+## Progetto 1: Manipolatore Cinematico (UR5)
+Pianificazione del moto nello spazio dei giunti ed evitamento ostacoli per un manipolatore UR5 a 6 gradi di libertà:
+* **Traiettorie Polinomiali (Senza Ostacoli):** Confronto tra polinomi cubici e polinomi del quinto ordine per eliminare le discontinuità nell'accelerazione dei giunti e ridurre lo stress meccanico.
+* **Evitamento Ostacoli (RRT e Bi-RRT + Smoothing):** Pianificazione del percorso in presenza di due ostacoli sferici statici tramite `manipulatorRRT`, `plannerBiRRT`, `cornecut`, interpolazione e profili di velocità trapezoidali (`trapveltraj`) per ottenere un moto regolare.
+
+## Progetto 2: Inseguimento Traiettoria di un Robot Mobile
+Progettazione del controllo per un robot mobile a trazione differenziale con vincoli non olonomi incaricato di seguire una traiettoria circolare nel piano cartesiano:
+* **Modellazione Cinematica e IO-SFL:** Linearizzazione con feedback di stato ingresso-uscita (Input-Output State Feedback Linearization) riferita a un punto di controllo traslato per linearizzare la cinematica del sistema.
+* **Legge di Controllo e Simulazione:** Calcolo dei comandi di velocità lineare e angolare e delle velocità angolari delle ruote sinistra e destra su una simulazione di 10 secondi.
+
+## Progetto 3: Cella Collaborativa in ABB RobotStudio
+Sviluppo di una cella robotica con manipolatore IRB 1600 per riconfigurare sei scatole 4x4x4 cm tra due banchi separati da una barriera, con ciclo continuo e sicurezza collaborativa:
+* **Operazione di Pick and Place:** Impostazione dell'ambiente e dei sistemi di riferimento, generazione modulare del percorso e integrazione di una pinza sensorizzata.
+* **Speed and Separation Monitoring (SSM):** Implementazione delle zone di sicurezza Rossa e Gialla, operatore virtuale lungo una traiettoria spline (`MoveAlongCurve`), riduzione dinamica della velocità a 0.2 m/s nella Yellow Zone e arresto di emergenza nella Red Zone.
+
 ### Repository Structure
 ```text
 ├── docs/                # Project report (PDF)
